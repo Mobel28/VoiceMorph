@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Audio Language Translator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+        }
+        .container {
+            width: 400px;
+            margin: 80px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+        }
+        select, input[type="file"], button {
+            width: 100%;
+            margin-top: 8px;
+            padding: 8px;
+            font-size: 14px;
+        }
+        button {
+            margin-top: 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        audio {
+            width: 100%;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Audio Translator</h2>
+
+    <label for="audioFile">Upload Audio</label>
+    <input type="file" id="audioFile" accept="audio/*">
+
+    <label for="sourceLang">Source Language</label>
+    <select id="sourceLang">
+        <option value="auto">Auto Detect</option>
+    </select>
+
+    <label for="targetLang">Target Language</label>
+    <select id="targetLang">
+        <option value="en">English</option>
+        <option value="es">Spanish</option>
+        <option value="fr">French</option>
+        <option value="de">German</option>
+        <option value="hi">Hindi</option>
+        <option value="ta">Tamil</option>
+    </select>
+
+    <button onclick="translateAudio(event)" >Translate Audio</button>
+
+    <audio id="audioPlayer" controls>
+        Your browser does not support the audio element.
+    </audio>
+</div>
+<label for="videoFile">Upload Video (optional)</label>
+<input type="file" id="videoFile" accept="video/*">
+
+
+<script>
+function translateAudio(event) {
+    event.preventDefault();  //  stop page reload
+
+    const audioFile = document.getElementById("audioFile").files[0];
+    const videoFile = document.getElementById("videoFile").files[0];
+    const targetLang = document.getElementById("targetLang").value;
+
+    const formData = new FormData();
+    if (audioFile) {
+        formData.append("audio", audioFile);
+    }
+    if (videoFile) {
+        formData.append("video", videoFile);
+    }
+    formData.append("targetLang", targetLang);
+
+    fetch("/translate", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => {
+        if (!res.ok) {
+            throw new Error("HTTP error " + res.status);
+        }
+        return res.json();
+    })
+    .then(data => {
+        
+        const audioPlayer = document.getElementById("audioPlayer");
+        audioPlayer.src = data.audio_url;
+        audioPlayer.load();
+    })
+    .catch(err => {
+        console.error("Fetch error:", err);
+        alert("Backend error");
+    });
+
+}
+</script>
+
+</body>
+</html>
