@@ -1,10 +1,52 @@
 # Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
 
-# Virtual Environments
+# Virtual Environment
 env/
 venv/
-Backend/env/
+.venv/
 
+# Flask
+instance/
+.webassets-cache/
 
+# Environment Variables
+.env
+
+# Uploads / Generated files
+Backend/uploads/
+Backend/output/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Build files
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Node modules (if frontend grows later)
+node_modules/
+
+# Temporary files
+temp/
+tmp/
+
+# Media files
+*.mp4
+*.wav
+*.mp3
